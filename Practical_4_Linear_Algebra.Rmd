@@ -1,0 +1,37 @@
+---
+title: "Practical 4 Linear Algebra"
+output: html_document
+date: "2025-08-08"
+---
+
+```{r}
+#----------Topic: Generalised Inverse------------------------------------------
+#install.packages("matlib")
+library(matlib)
+A=matrix(c(2.5,0.58,0.4,0.60,0.32,1,0.2,0.84,4),ncol = 3,byrow = T);
+cat('The given matrix A is:')
+print(A);
+m=nrow(A);n=ncol(A);
+r=qr(A)$rank;r
+B=A[1:r,1:r];
+if((qr(B)$rank)==r){
+  G1=matrix(0,m,n);
+  G1[1:r,1:r]=t(inv(B));
+  G1=t(G1);}
+cat('The first generlized inverse of the given matrix')
+print(G1)
+B=A[1:r,2:(r+1)];
+if(qr(B)$rank==r){
+  G2=matrix(0,m,n);
+  G2[1:r,2:(r+1)]=t(inv(B));
+  G2=t(G2);}
+cat('The second generlized inverse of the given matrix')
+print(G2)
+```
+
+```{r}
+# Properties Of g-inverse
+
+```
+
+
